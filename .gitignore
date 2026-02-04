@@ -1,0 +1,25 @@
+# Python
+python-extractor/.env
+python-extractor/**/*.pyc
+python-extractor/**/__pycache__/
+python-extractor/**/*.log
+python-extractor/logs/
+
+# Node
+vscode-extension/node_modules/
+vscode-extension/dist/
+vscode-extension/out/
+vscode-extension/**/*.vsix
+
+# Generated schema data (uncomment if you don't want to commit DDL files)
+# vscode-extension/schema-data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log

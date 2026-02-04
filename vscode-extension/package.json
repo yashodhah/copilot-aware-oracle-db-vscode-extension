@@ -1,0 +1,76 @@
+{
+  "name": "database-schema-assistant",
+  "displayName": "Database Schema Assistant",
+  "description": "Chat with your Oracle database schema using @database in GitHub Copilot",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Chat",
+    "AI"
+  ],
+  "keywords": [
+    "database",
+    "oracle",
+    "schema",
+    "copilot",
+    "chat",
+    "ai"
+  ],
+  "activationEvents": [
+    "onChatParticipant:database-schema.database"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "database-schema.database",
+        "name": "database",
+        "fullName": "Database Schema Assistant",
+        "description": "Ask questions about your Oracle database schema",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "find",
+            "description": "Find database objects by name or pattern"
+          },
+          {
+            "name": "explain",
+            "description": "Explain a database object's structure and purpose"
+          },
+          {
+            "name": "generate",
+            "description": "Generate SQL queries based on schema"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "database-schema.refreshIndex",
+        "title": "Database: Refresh Schema Index"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "bundle": "node esbuild.js --production",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package --no-dependencies",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.100.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {}
+}

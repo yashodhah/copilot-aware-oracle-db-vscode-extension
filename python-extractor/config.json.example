@@ -1,0 +1,18 @@
+{
+  "oracle": {
+    "host": "localhost",
+    "port": 1521,
+    "service_name": "ORCLPDB1",
+    "schema": "YOUR_SCHEMA"
+  },
+  "output": {
+    "base_path": "../vscode-extension/schema-data",
+    "categories": ["tables", "views", "procedures", "functions", "packages", "indexes", "triggers"]
+  },
+  "extraction": {
+    "include_indexes": true,
+    "include_triggers": true,
+    "max_retries": 3,
+    "timeout_seconds": 30
+  }
+}
